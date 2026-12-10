@@ -5,3 +5,4 @@
 /.flatpak-builder/*
 /flatpak/*
 /.buildconfig
+**/__pycache__
