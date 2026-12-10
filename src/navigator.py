@@ -28,6 +28,7 @@ class Navigator(object):
         previous_child = children[-2]
         self._stack.set_visible_child(previous_child)
         self._stack.remove(visible_child)
+        visible_child.destroy()
         return visible_child
 
     def set_root_scree(self, widget):
