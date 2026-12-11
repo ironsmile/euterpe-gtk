@@ -116,6 +116,14 @@
 	</requires>
 
 	<releases>
+		<release version="0.9.1" date="2026-12-11">
+			<description>
+				<p>
+					This version fixes a memory leak which was causing the program
+					to slowly increase its memory usage over time.
+				</p>
+			</description>
+		</release>
 		<release version="0.9.0" date="2026-01-03">
 			<description>
 				<p>
