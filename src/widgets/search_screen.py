@@ -23,7 +23,7 @@ from euterpe_gtk.widgets.small_album import EuterpeSmallAlbum
 from euterpe_gtk.widgets.small_artist import EuterpeSmallArtist
 from euterpe_gtk.widgets.album import EuterpeAlbum
 from euterpe_gtk.widgets.artist import EuterpeArtist
-from euterpe_gtk.widgets.track import EuterpeTrack, PLAY_BUTTON_CLICKED, APPEND_BUTTON_CLICKED
+from euterpe_gtk.widgets.track import EuterpeTrack
 from euterpe_gtk.widgets.simple_list import EuterpeSimpleList
 import euterpe_gtk.log as log
 
@@ -249,29 +249,6 @@ class EuterpeSearchScreen(Gtk.Viewport):
         artist_screen = EuterpeArtist(artist_dict, self._win, self._nav)
         self._nav.show_screen(artist_screen)
 
-    def on_track_set(self, track_widget):
-        player = self._win.get_player()
-
-        if player is None:
-            log.warning("trying to set track when there is no player active")
-            return
-
-        track = track_widget.get_track()
-
-        player.set_playlist([track])
-        player.play()
-
-    def on_track_append(self, track_widget):
-        player = self._win.get_player()
-
-        if player is None:
-            log.warning("trying to set track when there is no player active")
-            return
-
-        track = track_widget.get_track()
-
-        player.append_to_playlist([track])
-
     def _create_small_artists_widget(self, artist_info):
         artist_obj = EuterpeSmallArtist(artist_info)
         artist_obj.connect("button-next-clicked", self.on_artist_next)
@@ -284,8 +261,6 @@ class EuterpeSearchScreen(Gtk.Viewport):
 
     def _create_track_widget(self, track_info):
         track_obj = EuterpeTrack(track_info)
-        track_obj.connect(PLAY_BUTTON_CLICKED, self.on_track_set)
-        track_obj.connect(APPEND_BUTTON_CLICKED, self.on_track_append)
         return track_obj
 
     def on_see_all_artists(self, btn):

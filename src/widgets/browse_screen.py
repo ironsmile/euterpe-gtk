@@ -24,7 +24,7 @@ from euterpe_gtk.widgets.artist import EuterpeArtist
 from euterpe_gtk.widgets.album import EuterpeAlbum
 from euterpe_gtk.widgets.image_card import EuterpeImageCard
 from euterpe_gtk.widgets.carousel_item import EuterpeCarouselItem
-from euterpe_gtk.widgets.track import EuterpeTrack, PLAY_BUTTON_CLICKED, APPEND_BUTTON_CLICKED
+from euterpe_gtk.widgets.track import EuterpeTrack
 from euterpe_gtk.navigator import Navigator
 import euterpe_gtk.log as log
 
@@ -303,20 +303,7 @@ class EuterpeBrowseScreen(Gtk.Viewport):
 
     def _create_song_widget(self, track_info):
         song_widget = EuterpeTrack(track_info)
-        song_widget.connect(PLAY_BUTTON_CLICKED, self._on_song_play_request)
-        song_widget.connect(APPEND_BUTTON_CLICKED, self._on_song_append_request)
         return song_widget
-
-    def _on_song_play_request(self, song_widget):
-        track = song_widget.get_track()
-        player = self._win.get_player()
-        player.set_playlist([track])
-        player.play()
-
-    def _on_song_append_request(self, song_widget):
-        track = song_widget.get_track()
-        player = self._win.get_player()
-        player.append_to_playlist([track])
 
     def _on_browse_artists_button(self, btn):
         app = self._win.get_application()

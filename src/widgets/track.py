@@ -18,20 +18,12 @@
 from gi.repository import GObject, Gtk, Gio
 from euterpe_gtk.utils import emit_signal, format_duration
 from euterpe_gtk.widgets.add_to_playlist import AddToPlaylist
-
-
-PLAY_BUTTON_CLICKED = "play-button-clicked"
-APPEND_BUTTON_CLICKED = "append-button-clicked"
+import euterpe_gtk.log as log
 
 
 @Gtk.Template(resource_path='/com/doycho/euterpe/gtk/ui/track.ui')
 class EuterpeTrack(Gtk.Viewport):
     __gtype_name__ = 'EuterpeTrack'
-
-    __gsignals__ = {
-        PLAY_BUTTON_CLICKED: (GObject.SignalFlags.RUN_FIRST, None, ()),
-        APPEND_BUTTON_CLICKED: (GObject.SignalFlags.RUN_FIRST, None, ()),
-    }
 
     track_name = Gtk.Template.Child()
     track_info = Gtk.Template.Child()
@@ -84,16 +76,36 @@ class EuterpeTrack(Gtk.Viewport):
             self.secondary_info.set_label("")
 
     def _on_play_button(self, pb):
-        emit_signal(self, PLAY_BUTTON_CLICKED)
+        player = self._get_player()
+        if player is None:
+            log.warning("Track play button clicked when there's no player active")
+            return
+
+        track = self.get_track()
+        player.set_playlist([track])
+        player.play()
 
     def _on_append_button(self, pb):
-        emit_signal(self, APPEND_BUTTON_CLICKED)
+        player = self._get_player()
+        if player is None:
+            log.warning("Track append button clicked when there's no player active")
+            return
+
+        track = self.get_track()
+        player.append_to_playlist([track])
 
     def _on_add_playlist_button(self, btn):
         add_widget = AddToPlaylist([self._track])
         add_widget.set_transient_for(self._app.props.active_window)
         add_widget.set_default_size(300,600)
         add_widget.show_all()
+
+    def _get_player(self):
+        app = Gio.Application.get_default()
+        if app is None:
+            log.error("There is no default application accessible to EuterpeTrack")
+            return None
+        return app.get_player()
 
     def get_track(self):
         return self._track.copy()

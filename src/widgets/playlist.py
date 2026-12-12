@@ -16,7 +16,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 from gi.repository import GObject, Gtk, Gio, Handy
-from euterpe_gtk.widgets.track import EuterpeTrack, PLAY_BUTTON_CLICKED, APPEND_BUTTON_CLICKED
+from euterpe_gtk.widgets.track import EuterpeTrack
 from euterpe_gtk.utils import emit_signal, format_duration
 from euterpe_gtk.widgets.playlist_delete_confirm import PlaylistDeleteConfirm
 
@@ -113,17 +113,6 @@ class EuterpePlaylist(Gtk.Viewport):
     def _on_realize(self, widget):
         self.tracks_clamp.set_visible(False)
         self._win.get_euterpe().get_playlist(self._playlist["id"], self._on_playlist_result)
-
-    def on_track_play_clicked(self, track_widget):
-        track = track_widget.get_track()
-        player = self._win.get_player()
-        player.set_playlist([track])
-        player.play()
-
-    def on_track_append_clicked(self, track_widget):
-        track = track_widget.get_track()
-        player = self._win.get_player()
-        player.append_to_playlist([track])
 
     def show_notification(self, text):
         self._win.show_notification(text)
@@ -241,8 +230,6 @@ class EuterpePlaylist(Gtk.Viewport):
         for track in self._playlist_tracks:
             tr_obj = EuterpeTrack(track)
             self.track_list.add(tr_obj)
-            tr_obj.connect(PLAY_BUTTON_CLICKED, self.on_track_play_clicked)
-            tr_obj.connect(APPEND_BUTTON_CLICKED, self.on_track_append_clicked)
             while (Gtk.events_pending()):
                 Gtk.main_iteration()
 
