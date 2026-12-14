@@ -110,6 +110,7 @@ class EuterpeGtkWindow(Handy.ApplicationWindow):
         self.connect("show", self.on_activate)
         self.connect("size-allocate", self._on_size_allocate)
         self.connect("window-state-event", self._on_window_state_event)
+        self.connect("button-press-event", self._on_button_pressed)
         self.connect(SIGNAL_STATE_RESTORED, self.on_state_restored)
 
     def get_player(self):
@@ -532,6 +533,12 @@ class EuterpeGtkWindow(Handy.ApplicationWindow):
         self._is_maximized = (
             event.new_window_state & Gdk.WindowState.MAXIMIZED
         ) != 0
+
+    def _on_button_pressed(self, target, event, *args):
+        if event.button == 8: # The moust back button.
+            self._on_back_request()
+            return True
+        return False
 
     def _store_navigation_state(self):
         nav_visible = self.main_stack.get_visible_child_name()
