@@ -9,7 +9,14 @@
     <property name="icon-name">dialog-error-symbolic</property>
     <property name="title" translatable="yes">Error Fetching Data</property>
     <child>
-      <placeholder/>
+      <object class="GtkButton" id="fetch_data_retry">
+        <property name="label" translatable="yes">Retry</property>
+        <property name="visible">True</property>
+        <property name="can-focus">True</property>
+        <property name="receives-default">True</property>
+        <property name="tooltip-text" translatable="yes">Make the request for this data once more.</property>
+        <property name="halign">center</property>
+      </object>
     </child>
   </object>
   <object class="GtkPopover" id="browse_settings_popup">

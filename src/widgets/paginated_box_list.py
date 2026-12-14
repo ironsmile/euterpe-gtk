@@ -38,6 +38,7 @@ class PaginatedBoxList(Gtk.ScrolledWindow):
     content = Gtk.Template.Child()
     buttons_container = Gtk.Template.Child()
     browse_error = Gtk.Template.Child()
+    fetch_data_retry = Gtk.Template.Child()
 
     button_next_page = Gtk.Template.Child()
     button_previous_page = Gtk.Template.Child()
@@ -113,6 +114,11 @@ class PaginatedBoxList(Gtk.ScrolledWindow):
         self.button_last_page.connect(
             "clicked",
             self._on_last_page_button
+        )
+
+        self.fetch_data_retry.connect(
+            "clicked",
+            self._on_fetch_data_retry_button,
         )
 
         self.loading_indicator.bind_property(
@@ -370,6 +376,16 @@ class PaginatedBoxList(Gtk.ScrolledWindow):
         self._current_page = self._pages_count
         self._euterpe.make_request(uri, self._on_browse_result_callback)
 
+    def _on_fetch_data_retry_button(self, btn):
+        self.show_loading()
+
+        current_page = self._current_page
+        if not isinstance(current_page, int):
+            current_page = 1
+
+        uri = self._get_new_page_uri(page=current_page)
+        self._euterpe.make_request(uri, self._on_browse_result_callback)
+
     def _set_page_by_url(self, url):
         parsed = urllib.parse.urlparse(url)
         qparams =  urllib.parse.parse_qs(parsed.query)
@@ -393,10 +409,11 @@ class PaginatedBoxList(Gtk.ScrolledWindow):
         log.warning(text)
         self.browse_error.set_description(text)
 
-        for child in self.content.get_children():
-            child.destroy()
-
-        self.content.add(self.browse_error)
+        children = self.content.get_children()
+        if len(children) != 1 or children[0] is not self.browse_error:
+            for child in children:
+                child.destroy()
+            self.content.add(self.browse_error)
 
         self.hide_loading()
 
