@@ -18,7 +18,7 @@
 class RingList:
     '''
     RingList is a limited sized list which evicts its LRU item
-    when there is more space during adding new items.
+    when there is no more space during adding new items.
 
     The list is always kept sorted in LRU fashion. From the most
     recently used down to the least recently used.
@@ -36,7 +36,7 @@ class RingList:
     def add(self, item):
         '''
         Add adds item to the head of the list if it was not
-        part of the list already. It there's the same value
+        part of the list already. If there's the same value
         in the list then it moves it to the head.
 
         In case the list is already at its maximum size then
@@ -44,7 +44,7 @@ class RingList:
 
         Returns True when the list has been modified and
         False when it hasn't been. The latter is only possible
-        if item is already at the head of the list.
+        if an item is already at the head of the list.
         '''
         for i, v in enumerate(self._list):
             if not self._cmp(v, item):
