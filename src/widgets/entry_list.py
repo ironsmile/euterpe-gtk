@@ -33,6 +33,7 @@ class EuterpeEntryList(Gtk.ScrolledWindow):
     }
 
     entry_container = Gtk.Template.Child()
+    empty_playlist_message = Gtk.Template.Child()
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -43,6 +44,8 @@ class EuterpeEntryList(Gtk.ScrolledWindow):
     def add(self, song):
         if not isinstance(song, dict):
             raise ValueError("only songs allowed to be added")
+        if len(self._songs) == 0:
+            self.entry_container.remove(self.empty_playlist_message)
         song_widget = EuterpeEntry(song)
         self._songs.append(song_widget)
         song_index = len(self._songs) - 1
@@ -54,10 +57,14 @@ class EuterpeEntryList(Gtk.ScrolledWindow):
         self.entry_container.add(song_widget)
 
     def truncate(self):
+        if len(self._songs) == 0:
+            return
+
         self._songs = []
         self._current_song = None
         for child in self.entry_container.get_children():
             child.destroy()
+        self.entry_container.add(self.empty_playlist_message)
 
     def set_currently_playing(self, index):
         if self._current_song is not None:
