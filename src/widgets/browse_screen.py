@@ -70,26 +70,31 @@ class EuterpeBrowseScreen(Gtk.Viewport):
                 "title": "Artists",
                 "icon": "avatar-default-symbolic",
                 "on_click": self._on_browse_artists_button,
+                "style": "artists",
             },
             {
                 "title":"Albums",
                 "icon": "media-optical-cd-audio-symbolic",
                 "on_click": self._on_browse_albums_button,
+                "style": "albums",
             },
             {
                 "title":"Songs",
                 "icon": "folder-music-symbolic",
                 "on_click": self._on_browse_songs_button,
+                "style": "songs",
             },
             {
                 "title":"Playlists",
                 "icon": "folder-music-symbolic",
                 "action": "app.show_playlists",
+                "style": "playlists",
             },
             {
                 "title":"Offline Library",
                 "icon": "user-bookmarks-symbolic",
                 "on_click": self._show_not_implemented_screen,
+                "style": "library",
             },
             {
                 "title":"Search",

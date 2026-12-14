@@ -28,7 +28,7 @@ class EuterpeImageCard(Gtk.Button):
     image = Gtk.Template.Child()
     title = Gtk.Template.Child()
 
-    def __init__(self, title, icon, on_click=None, action=None, **kwargs):
+    def __init__(self, title, icon, on_click=None, action=None, style=None, **kwargs):
         super().__init__(**kwargs)
 
         self.title.set_label(title)
@@ -39,3 +39,8 @@ class EuterpeImageCard(Gtk.Button):
 
         if action is not None:
             self.set_action_name(action)
+
+        style_ctx = self.get_style_context()
+        style_ctx.add_class("image-card")
+        if style is not None:
+            style_ctx.add_class("image-card-{}".format(style))

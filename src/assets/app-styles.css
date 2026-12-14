@@ -13,3 +13,93 @@
 	background-color: @theme_unfocused_bg_color;
 	border-radius: 10px;
 }
+
+.image-card {
+	background: #3059a8;
+	color: #f4f2f9;
+}
+
+.image-card:hover {
+	background: #547bc5;
+}
+
+.image-card:active {
+	background: #00359a;
+}
+
+.image-card-artists {
+	background: #9041AC;
+	background: linear-gradient(0deg, #9041AC 0%, #3059a8 100%);
+	color: #f4f2f9;
+}
+
+.image-card-artists:hover {
+	background: #3059a8;
+	background: linear-gradient(180deg, #9041AC 0%, #3059a8 100%);
+}
+
+.image-card-artists:active {
+	background: #0f46b1;
+	background: linear-gradient(180deg, #831da7 0%, #0f46b1 100%);
+}
+
+.image-card-albums {
+	background-color: #ecdda8;
+	color: #1c71d8;
+}
+
+.image-card-albums:hover {
+	background: #fff1c0;
+}
+
+.image-card-albums:active {
+	background: #bcab71;
+}
+
+.image-card-songs {
+	background-color: #E6C591;
+	background: linear-gradient(90deg, #E6C591 0%, #5537b8 100%);
+	color: #393484;
+}
+
+.image-card-songs:hover {
+	background-color: #5537b8;
+	background: linear-gradient(-90deg, #E6C591 0%, #5537b8 100%);
+}
+
+.image-card-songs:active {
+	background-color: #3916aa;
+	background: linear-gradient(-90deg, #ae9061 0%, #3916aa 100%);
+}
+
+.image-card-playlists {
+	background-color: #CC307F;
+	background: linear-gradient(90deg, #CC307F 0%, #dd6c62 100%);
+	color: #35131c;
+}
+
+.image-card-playlists:hover {
+	background-color: #dd6c62;
+	background: linear-gradient(-90deg, #CC307F 0%, #dd6c62 100%);
+}
+
+.image-card-playlists:active {
+	background-color: #e6392a;
+	background: linear-gradient(-90deg, #a60154 0%, #e6392a 100%);
+}
+
+.image-card-library {
+	background: #28AA6E;
+	background: linear-gradient(180deg, #28AA6E 0%, #1e8053 100%);
+	color: #ffffff;
+}
+
+.image-card-library:hover {
+	background: #1e8053;
+	background: linear-gradient(0deg, #28AA6E 0%, #1e8053 100%);
+}
+
+.image-card-library:active {
+	background: #006e3b;
+	background: linear-gradient(0deg, #337d5b 0%, #006e3b 100%);
+}
