@@ -1,4 +1,4 @@
-# logging.py
+# log.py
 #
 # Copyright 2022 Doychin Atanasov
 #

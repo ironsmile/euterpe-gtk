@@ -54,10 +54,14 @@ class EuterpeHomeScreen(Gtk.Viewport):
     main_screen = Gtk.Template.Child()
 
     recently_added_artists = Gtk.Template.Child()
+    recently_added_artists_errors = Gtk.Template.Child()
     recently_added_albums = Gtk.Template.Child()
+    recently_added_albums_errors = Gtk.Template.Child()
 
     recently_listened_to_artists = Gtk.Template.Child()
+    recently_listened_to_artists_errors = Gtk.Template.Child()
     recently_listened_to_albums = Gtk.Template.Child()
+    recently_listened_to_albums_errors = Gtk.Template.Child()
 
     recently_listened_artists_empty = Gtk.Template.Child()
     recently_listened_albums_empty = Gtk.Template.Child()
@@ -101,7 +105,7 @@ class EuterpeHomeScreen(Gtk.Viewport):
             self._on_recently_listened_to_artists_changed,
         )
         self._player.connect(
-            "track-changed",
+            SIGNAL_TRACK_CHANGED,
             self._on_track_changed,
         )
         self.show_artists_button.connect(
@@ -112,8 +116,33 @@ class EuterpeHomeScreen(Gtk.Viewport):
             "clicked",
             self._on_browse_albums_button
         )
-        self.recently_listened_to_artists.add(self.recently_listened_artists_empty)
-        self.recently_listened_to_albums.add(self.recently_listened_albums_empty)
+
+        self.recently_added_artists_errors.bind_property(
+            'visible',
+            self.recently_added_artists, 'visible',
+            GObject.BindingFlags.INVERT_BOOLEAN
+        )
+        self.recently_added_albums_errors.bind_property(
+            'visible',
+            self.recently_added_albums, 'visible',
+            GObject.BindingFlags.INVERT_BOOLEAN
+        )
+
+        self.recently_listened_to_artists_errors.bind_property(
+            'visible',
+            self.recently_listened_to_artists, 'visible',
+            GObject.BindingFlags.INVERT_BOOLEAN
+        )
+        self.recently_listened_to_albums_errors.bind_property(
+            'visible',
+            self.recently_listened_to_albums, 'visible',
+            GObject.BindingFlags.INVERT_BOOLEAN
+        )
+
+        # The initial state of the "recently listened to" errors is "you haven't" listened
+        # to anything. They will be hidden once something has been received or resteored.
+        self.recently_listened_to_artists_errors.show()
+        self.recently_listened_to_albums_errors.show()
 
         with_spinners = [
             self.recently_added_artists,
@@ -134,12 +163,14 @@ class EuterpeHomeScreen(Gtk.Viewport):
 
     def _on_state_added_artists(self, *args):
         if len(self._recently_added_artists) < 1:
-            self._show_error(self.recently_added_artists, "No artists found.")
+            self._show_error(
+                self.recently_added_artists_errors,
+                "No artists found.",
+            )
             return
 
-        self.recently_added_artists.foreach(
-            self.recently_added_artists.remove
-        )
+        self._cleanup(self.recently_added_artists)
+        self.recently_added_artists_errors.hide()
 
         for artist in self._recently_added_artists:
             artist_widget = EuterpeBoxArtist(artist)
@@ -150,12 +181,14 @@ class EuterpeHomeScreen(Gtk.Viewport):
 
     def _on_state_added_albums(self, *args):
         if len(self._recently_added_albums) < 1:
-            self._show_error(self.recently_added_albums, "No albums found.")
+            self._show_error(
+                self.recently_added_albums_errors,
+                "No albums found.",
+            )
             return
 
-        self.recently_added_albums.foreach(
-            self.recently_added_albums.remove
-        )
+        self._cleanup(self.recently_added_albums)
+        self.recently_added_albums_errors.hide()
 
         for album in self._recently_added_albums:
             album_widget = EuterpeBoxAlbum(album)
@@ -189,13 +222,16 @@ class EuterpeHomeScreen(Gtk.Viewport):
     def _on_recently_listened_to_albums_changed(self, *args):
         albums_list = self._recently_listened_albums.list()
         if len(albums_list) < 1:
-            self._show_error(self.recently_listened_to_albums,
-                self.recently_listened_albums_empty)
+            self._show_error(
+                self.recently_listened_to_albums_errors,
+                self.recently_listened_albums_empty,
+            )
             return
 
         album_boxes = {}
         rc = RemovedAlbumCache(self.recently_listened_to_albums, album_boxes)
         self.recently_listened_to_albums.foreach(rc.remove_and_store)
+        self.recently_listened_to_albums_errors.hide()
 
         for album in albums_list:
             album_id = album.get("album_id", None)
@@ -215,13 +251,16 @@ class EuterpeHomeScreen(Gtk.Viewport):
     def _on_recently_listened_to_artists_changed(self, *args):
         artists_list = self._recently_listened_artists.list()
         if len(artists_list) < 1:
-            self._show_error(self.recently_listened_to_artists,
-                self.recently_listened_artists_empty)
+            self._show_error(
+                self.recently_listened_to_artists_errors,
+                self.recently_listened_artists_empty,
+            )
             return
 
         artist_boxes = {}
         rc = RemovedArtistCache(self.recently_listened_to_artists, artist_boxes)
         self.recently_listened_to_artists.foreach(rc.remove_and_store)
+        self.recently_listened_to_artists_errors.hide()
 
         for artist in artists_list:
             artist_id = artist.get("artist_id", None)
@@ -318,14 +357,14 @@ class EuterpeHomeScreen(Gtk.Viewport):
     def _on_recently_added_albums_callback(self, status, body):
         if status != 200:
             self._show_error(
-                self.recently_added_albums,
-                "Error, HTTP response code {}".format(status),
+                self.recently_added_albums_errors,
+                "Error, HTTP response code {}: {}".format(status, body),
             )
             return
 
         if body is None or 'data' not in body:
             self._show_error(
-                self.recently_added_albums,
+                self.recently_added_albums_errors,
                 "Unexpected response from server.",
             )
             return
@@ -336,14 +375,14 @@ class EuterpeHomeScreen(Gtk.Viewport):
     def _on_recently_added_artists_callback(self, status, body):
         if status != 200:
             self._show_error(
-                self.recently_added_artists,
-                "Error, HTTP response code {}".format(status),
+                self.recently_added_artists_errors,
+                "Error, HTTP response code {}: {}".format(status, body),
             )
             return
 
         if body is None or 'data' not in body:
             self._show_error(
-                self.recently_added_artists,
+                self.recently_added_artists_errors,
                 "Unexpected response from server.",
             )
             return
@@ -352,18 +391,22 @@ class EuterpeHomeScreen(Gtk.Viewport):
         self.set_added_artists(body['data'])
 
     def _show_error(self, container, error_widget_or_text):
-        container.foreach(container.remove)
+        self._cleanup(container)
+        container.show()
 
+        child = None
         if isinstance(error_widget_or_text, Gtk.Widget):
-            container.add(error_widget_or_text)
-            return
+            child = error_widget_or_text
+        else:
+            child = Gtk.Label.new()
+            child.set_label(error_widget_or_text)
+            child.set_line_wrap(True)
+            child.set_justify(Gtk.Justification.CENTER)
+            child.get_style_context().add_class("dim-label")
 
-        err = Gtk.Label.new()
-        err.set_label(error_widget_or_text)
-        err.set_line_wrap(True)
-        err.set_justify(Gtk.Justification.CENTER)
-        container.add(err)
-        err.show()
+        container.add(child)
+        container.set_child_packing(child, True, True, 0, Gtk.PackType.START)
+        child.show()
 
     def _on_album_click(self, album_widget):
         album_dict = album_widget.get_album()
@@ -413,6 +456,9 @@ class EuterpeHomeScreen(Gtk.Viewport):
         album_widget = EuterpeBoxAlbum(album_info)
         album_widget.connect("clicked", self._on_album_click)
         return album_widget
+
+    def _cleanup(self, container):
+        container.foreach(container.remove)
 
 def _compare_artists(a, b):
     return a["artist_id"] == b["artist_id"]

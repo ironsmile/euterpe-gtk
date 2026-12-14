@@ -15,15 +15,17 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-from gi.repository import GObject, Gio, GLib
+
 import sys
 import json
 import mimetypes
 import urllib.parse
+from enum import Enum
+
+from gi.repository import GObject, Gio, GLib
 from euterpe_gtk.http import Request, AsyncRequest, Priority
 from euterpe_gtk.utils import emit_signal
 import euterpe_gtk.log as log
-from enum import Enum
 
 SIGNAL_TOKEN_EXPIRED = "token-expired"
 
@@ -433,6 +435,10 @@ class JSONBodyCallback:
         self._callback = callback
 
     def __call__(self, status, body, *args):
+        if status is None or status == 0:
+            self._callback(status, body, *args)
+            return
+
         try:
             responseJSON = json.loads(body)
         except Exception as err:

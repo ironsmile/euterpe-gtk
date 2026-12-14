@@ -20,6 +20,7 @@ import sys
 import enum
 
 from gi.repository import Soup
+import euterpe_gtk.log as log
 
 class Priority(enum.Enum):
     '''
@@ -120,13 +121,18 @@ class Request(object):
             )
         except Exception:
             sys.excepthook(*sys.exc_info())
-            self._callback(None, None)
+            self._callback(None, None, *(args))
 
     def _request_cb(self, source, result, args):
         message = source.get_async_result_message(result)
         status = message.get_status()
-        resp_body = source.send_and_read_finish(result).get_data()
-        self._call_callback(status, resp_body, args)
+        try:
+            resp_body = source.send_and_read_finish(result).get_data()
+        except Exception as err:
+            log.warning("Error while making HTTP request: {}".format(err))
+            self._callback(None, "{}".format(err), *(args))
+        else:
+            self._call_callback(status, resp_body, args)
 
     def _call_callback(self, status, body, args):
         try:

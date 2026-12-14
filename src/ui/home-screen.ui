@@ -55,7 +55,7 @@
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkBox">
+                      <object class="GtkBox" id="recently_added_artists_header">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="spacing">5</property>
@@ -77,7 +77,7 @@
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <property name="halign">start</property>
-                            <property name="label" translatable="yes">Recently Added Artists</property>
+                            <property name="label" translatable="yes">Newly Added Artists</property>
                             <property name="ellipsize">end</property>
                             <style>
                               <class name="title-3"/>
@@ -117,6 +117,19 @@
                       </packing>
                     </child>
                     <child>
+                      <object class="GtkBox" id="recently_added_artists_errors">
+                        <property name="can-focus">False</property>
+                        <child>
+                          <placeholder/>
+                        </child>
+                      </object>
+                      <packing>
+                        <property name="expand">True</property>
+                        <property name="fill">True</property>
+                        <property name="position">2</property>
+                      </packing>
+                    </child>
+                    <child>
                       <object class="GtkFlowBox" id="recently_added_artists">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
@@ -133,11 +146,11 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">2</property>
+                        <property name="position">3</property>
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkBox">
+                      <object class="GtkBox" id="recently_listened_to_artists_header">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="margin-top">40</property>
@@ -176,7 +189,36 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">False</property>
-                        <property name="position">3</property>
+                        <property name="position">4</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkBox" id="recently_listened_to_artists_errors">
+                        <property name="can-focus">False</property>
+                        <child>
+                          <object class="GtkLabel" id="recently_listened_artists_empty">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="label" translatable="yes">You haven't listened to anything yet.
+Artist history will be listed here once you play some tracks.</property>
+                            <property name="justify">center</property>
+                            <property name="wrap">True</property>
+                            <property name="selectable">True</property>
+                            <style>
+                              <class name="dim-label"/>
+                            </style>
+                          </object>
+                          <packing>
+                            <property name="expand">True</property>
+                            <property name="fill">True</property>
+                            <property name="position">0</property>
+                          </packing>
+                        </child>
+                      </object>
+                      <packing>
+                        <property name="expand">True</property>
+                        <property name="fill">True</property>
+                        <property name="position">5</property>
                       </packing>
                     </child>
                     <child>
@@ -196,11 +238,11 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">4</property>
+                        <property name="position">6</property>
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkBox">
+                      <object class="GtkBox" id="recently_added_albums_header">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="margin-top">40</property>
@@ -223,7 +265,7 @@
                             <property name="visible">True</property>
                             <property name="can-focus">False</property>
                             <property name="halign">start</property>
-                            <property name="label" translatable="yes">Recently Added Albums</property>
+                            <property name="label" translatable="yes">Newly Added Albums</property>
                             <property name="ellipsize">end</property>
                             <style>
                               <class name="title-3"/>
@@ -260,7 +302,20 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">9</property>
+                        <property name="position">7</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkBox" id="recently_added_albums_errors">
+                        <property name="can-focus">False</property>
+                        <child>
+                          <placeholder/>
+                        </child>
+                      </object>
+                      <packing>
+                        <property name="expand">True</property>
+                        <property name="fill">True</property>
+                        <property name="position">8</property>
                       </packing>
                     </child>
                     <child>
@@ -280,11 +335,11 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">10</property>
+                        <property name="position">9</property>
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkBox">
+                      <object class="GtkBox" id="recently_listened_to_albums_header">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="margin-top">40</property>
@@ -323,7 +378,36 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">12</property>
+                        <property name="position">10</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkBox" id="recently_listened_to_albums_errors">
+                        <property name="can-focus">False</property>
+                        <child>
+                          <object class="GtkLabel" id="recently_listened_albums_empty">
+                            <property name="visible">True</property>
+                            <property name="can-focus">False</property>
+                            <property name="label" translatable="yes">You haven't listened to anything yet.
+Album history will be listed here once you play some tracks.</property>
+                            <property name="justify">center</property>
+                            <property name="wrap">True</property>
+                            <property name="selectable">True</property>
+                            <style>
+                              <class name="dim-label"/>
+                            </style>
+                          </object>
+                          <packing>
+                            <property name="expand">True</property>
+                            <property name="fill">True</property>
+                            <property name="position">0</property>
+                          </packing>
+                        </child>
+                      </object>
+                      <packing>
+                        <property name="expand">True</property>
+                        <property name="fill">True</property>
+                        <property name="position">11</property>
                       </packing>
                     </child>
                     <child>
@@ -343,7 +427,7 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">14</property>
+                        <property name="position">12</property>
                       </packing>
                     </child>
                   </object>
@@ -359,28 +443,4 @@
       </object>
     </child>
   </template>
-  <object class="GtkLabel" id="recently_listened_albums_empty">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="label" translatable="yes">You havent listened to anything yet.
-Artist history will be listed here once you play some tracks. We need better wrapping around here.</property>
-    <property name="justify">center</property>
-    <property name="wrap">True</property>
-    <property name="selectable">True</property>
-    <style>
-      <class name="dim-label"/>
-    </style>
-  </object>
-  <object class="GtkLabel" id="recently_listened_artists_empty">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="label" translatable="yes">You havent listened to anything yet.
-Artist history will be listed here once you play some tracks.</property>
-    <property name="justify">center</property>
-    <property name="wrap">True</property>
-    <property name="selectable">True</property>
-    <style>
-      <class name="dim-label"/>
-    </style>
-  </object>
 </interface>

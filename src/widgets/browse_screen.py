@@ -189,7 +189,7 @@ class EuterpeBrowseScreen(Gtk.Viewport):
         if status != 200:
             self._show_error(
                 self.random_albums_loader,
-                "Error, HTTP response code {}".format(status),
+                "Error, HTTP response code {}: {}".format(status, body),
             )
             return
 
@@ -232,7 +232,7 @@ class EuterpeBrowseScreen(Gtk.Viewport):
         if status != 200:
             self._show_error(
                 self.frequently_played_albums,
-                "Error, HTTP response code {}".format(status),
+                "Error, HTTP response code {}: {}".format(status, body),
             )
             return
 
@@ -267,7 +267,7 @@ class EuterpeBrowseScreen(Gtk.Viewport):
         if status != 200:
             self._show_error(
                 self.frequently_played_songs,
-                "Error, HTTP response code {}".format(status),
+                "Error, HTTP response code {}: {}".format(status, body),
             )
             return
 

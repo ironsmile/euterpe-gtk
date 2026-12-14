@@ -120,7 +120,7 @@ class EuterpePlaylistsScreen(Gtk.Viewport):
         self.create_request_indicator.stop()
 
         if status != 200:
-            self._show_error("Error, HTTP response code {}".format(status))
+            self._show_error("Error, HTTP response code {}: {}".format(status, body))
             return
 
         if "created_playlsit_id" not in body:
