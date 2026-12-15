@@ -303,7 +303,7 @@ class Player(GObject.Object):
         track = self.get_track_info()
         if track is None:
             log.warning("Seeking not possible, no track is loaded")
-            pass
+            return
 
         pos = self.get_position()
         if pos is None:
