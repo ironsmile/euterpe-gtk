@@ -361,7 +361,7 @@ class MPRIS:
             track_info["xesam:useCount"] = GLib.Variant("i", plays)
 
         rating = track.get("rating", None)
-        if rating is not None and isinstance(rating, float):
+        if rating is not None and isinstance(rating, int):
             track_info["xesam:userRating"] = GLib.Variant("d", max(rating/5, 1))
 
         year = track.get("year", None)
