@@ -16,6 +16,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import time
+import datetime
 from gi.repository import Gio, GLib, Gtk
 from euterpe_gtk.player import Repeat, Shuffle
 import euterpe_gtk.log as log
@@ -320,7 +321,7 @@ class MPRIS:
         if track is None:
             return
 
-        self._track_info = {
+        track_info = {
             "mpris:trackid": GLib.Variant(
                 "o",
                 "/com/doycho/euterpe/gtk/track/{}/{}".format(
@@ -350,10 +351,32 @@ class MPRIS:
 
         fmt = track.get("format", None)
         if fmt is not None:
-            self._track_info["xesam:comment"] = GLib.Variant(
+            track_info["xesam:comment"] = GLib.Variant(
                 "as",
                 ["Format: {}".format(fmt)]
             )
+
+        plays = track.get("plays", None)
+        if plays is not None and isinstance(plays, int):
+            track_info["xesam:useCount"] = GLib.Variant("i", plays)
+
+        rating = track.get("rating", None)
+        if rating is not None and isinstance(rating, float):
+            track_info["xesam:userRating"] = GLib.Variant("d", max(rating/5, 1))
+
+        year = track.get("year", None)
+        if year is not None and isinstance(year, int):
+            track_info["xesam:contentCreated"] = GLib.Variant(
+                "s",
+                "{}-01-01T12:00+00:00".format(year),
+            )
+
+        last_played = track.get("last_played", None)
+        if last_played is not None and isinstance(last_played, int):
+            lpdt = datetime.datetime.fromtimestamp(last_played)
+            track_info["xesam:lastUsed"] = GLib.Variant("s", lpdt.isoformat())
+
+        self._track_info = track_info
 
     def _on_state_changed(self, player):
         if player.has_ended():
