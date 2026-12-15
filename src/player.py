@@ -119,7 +119,7 @@ class Player(GObject.Object):
         self._setup_new_playbin(track_url, token)
 
     def _setup_new_playbin(self, play_uri, token):
-        self.stop()
+        self.stop(play_next=True)
 
         pipeline = Gst.Pipeline.new('mainpipeline')
 
@@ -327,14 +327,15 @@ class Player(GObject.Object):
         else:
             emit_signal(self, SIGNAL_SEEKED)
 
-    def stop(self):
+    def stop(self, play_next=False):
         if self._playbin is None:
             return
 
         self._playbin.set_state(Gst.State.NULL)
         self._playbin = None
         self._volumebin = None
-        emit_signal(self, SIGNAL_STATE_CHANGED)
+        if not play_next:
+            emit_signal(self, SIGNAL_STATE_CHANGED)
 
     def play(self):
         if self._playbin is None:
