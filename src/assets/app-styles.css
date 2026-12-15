@@ -34,13 +34,13 @@
 }
 
 .image-card-artists:hover {
-	background: #3059a8;
-	background: linear-gradient(180deg, #9041AC 0%, #3059a8 100%);
+	background: #a365b8;
+	background: linear-gradient(0deg, #a365b8 0%, #6180b8 100%);
 }
 
 .image-card-artists:active {
-	background: #0f46b1;
-	background: linear-gradient(180deg, #831da7 0%, #0f46b1 100%);
+	background: #831da7;
+	background: linear-gradient(0deg, #831da7 0%, #0f46b1 100%);
 }
 
 .image-card-albums {
@@ -63,13 +63,13 @@
 }
 
 .image-card-songs:hover {
-	background-color: #5537b8;
-	background: linear-gradient(-90deg, #E6C591 0%, #5537b8 100%);
+	background-color: #f7e5c6;
+	background: linear-gradient(90deg, #f7e5c6 0%, #6951b8 100%);
 }
 
 .image-card-songs:active {
-	background-color: #3916aa;
-	background: linear-gradient(-90deg, #ae9061 0%, #3916aa 100%);
+	background-color: #ae9061;
+	background: linear-gradient(90deg, #ae9061 0%, #3916aa 100%);
 }
 
 .image-card-playlists {
@@ -79,13 +79,13 @@
 }
 
 .image-card-playlists:hover {
-	background-color: #dd6c62;
-	background: linear-gradient(-90deg, #CC307F 0%, #dd6c62 100%);
+	background-color: #d36ca0;
+	background: linear-gradient(90deg, #d36ca0 0%, #f0867d 100%);
 }
 
 .image-card-playlists:active {
-	background-color: #e6392a;
-	background: linear-gradient(-90deg, #a60154 0%, #e6392a 100%);
+	background-color: #a60154;
+	background: linear-gradient(90deg, #a60154 0%, #e6392a 100%);
 }
 
 .image-card-library {
@@ -95,11 +95,11 @@
 }
 
 .image-card-library:hover {
-	background: #1e8053;
-	background: linear-gradient(0deg, #28AA6E 0%, #1e8053 100%);
+	background: #4eca90;
+	background: linear-gradient(180deg, #4eca90 0%, #5c967b 100%);
 }
 
 .image-card-library:active {
-	background: #006e3b;
-	background: linear-gradient(0deg, #337d5b 0%, #006e3b 100%);
+	background: #337d5b;
+	background: linear-gradient(180deg, #337d5b 0%, #006e3b 100%);
 }
